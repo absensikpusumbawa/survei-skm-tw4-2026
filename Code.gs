@@ -3,7 +3,7 @@ function doPost(e) {
   const p = e && e.parameter || {};
   const services = ['Layanan Informasi/PPID', 'Layanan Pendidikan Pemilih', 'Layanan Kerja Sama', 'Layanan Pengaduan Masyarakat', 'Layanan Pemutakhiran Data Pemilih', 'Layanan Verifikasi dan Pemutakhiran Data Partai Politik'];
   const fail = (message) => ContentService.createTextOutput(JSON.stringify({ok:false, message})).setMimeType(ContentService.MimeType.JSON);
-  if (!services.includes(p.layanan) || p.kanal !== (p.layanan === services[0] ? 'hybrid' : 'offline')) return fail('Layanan tidak valid');
+  if (!services.includes(p.layanan) || (p.layanan === services[0] ? !['online','hybrid'].includes(p.kanal) : p.kanal !== 'offline')) return fail('Layanan tidak valid');
   if (!/^2026-(10|11|12)-\d{2}$/.test(p.tanggal || '') || !p.kelamin || !p.usia || !p.pendidikan || !p.pekerjaan || !['Ya','Tidak'].includes(p.disabilitas)) return fail('Identitas tidak lengkap');
   if (p.disabilitas === 'Ya' && !['Fisik','Intelektual','Mental','Sensorik'].includes(p.jenis)) return fail('Jenis disabilitas belum dipilih');
   const pairedIds = ['11a','11b','12a','12b','16a','16b'];
